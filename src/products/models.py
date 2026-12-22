@@ -28,6 +28,7 @@ class Product(models.Model):
     description = models.TextField(max_length=250, null=True, blank=True)
     image = models.ImageField(upload_to="imgs/products/", null=True, blank=True)
     name = models.CharField(max_length=80, blank=False, null=False)
+    tags = models.ManyToManyField("Tag", blank=True, related_name="products")
     price = models.DecimalField(max_digits=6, decimal_places=2, validators=[MinValueValidator(Decimal("0.00"))])
 
     created_at = models.DateTimeField(auto_now_add=True)
@@ -44,9 +45,27 @@ class Product(models.Model):
     def rating_count(self):
         return self.comments.count()
 
+    @property
+    def tag_count(self):
+        return self.tags.count()
+
     def __str__(self) -> str:
         return self.name
 
+
+#New model
+class Tag(models.Model):
+    name = models.CharField(max_length=50, unique=True, null=False, blank=False)
+    id = models.AutoField(primary_key=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.name
+
+    class Meta:
+        ordering = ["name"]
+        verbose_name_plural = "Tags"
 
 # NEW model
 class Comment(models.Model):

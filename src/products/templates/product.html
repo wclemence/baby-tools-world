@@ -39,6 +39,21 @@
           {% endif %}
         {% endwith %}
 
+
+       <!-- Products Tags -->
+        {% if product.tags.all %}
+          <div class="product tags">
+            <strong>Product-Tags:</strong>
+            {% for tag in product.tags.all %}
+              <span class="badge bg-secondary me-1">{{ tag.name }}</span>
+            {% endfor %}
+          </div>
+        {% else %}
+            <div class="mb-3 text-muted">No tags available</div>
+        {% endif %}
+
+
+
         <div class="btn btn-primary btn-center mt-auto">Buy now</div>
       </div>
 
