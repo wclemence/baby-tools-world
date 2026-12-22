@@ -21,7 +21,7 @@ class TagAdmin(admin.ModelAdmin):
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
     filter_horizontal = ('tags',)
-    list_display = ("name", "category", "price", "average_rating", "rating_count", "created_at","tags" )
+    list_display = ("name", "category", "price", "average_rating", "rating_count", "created_at", )
     list_select_related = ("category",)
 
 
